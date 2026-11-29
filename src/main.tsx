@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@avalon/globally.css";
-import Home from "@avalon/Home";
+import "@avalon/app/globals.css";
+import Home from "@avalon/app/home/Page";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
