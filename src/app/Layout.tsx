@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
-import Header from "@avalon/components/Header";
-import Hero from "@avalon/components/Hero";
-import Footer from "@avalon/components/Footer";
-import About from "@avalon/components/About";
-import Experience from "@avalon/components/Experience";
-import Certificate from "@avalon/components/Certificate";
-import Project from "@avalon/components/Project";
-import Portfolio from "@avalon/components/Portfolio";
+import type { ReactNode } from "react";
+import Header from "@avalon/components/layout/Header";
+import Footer from "@avalon/components/layout/Footer";
 
-const Home = () => {
+const Layout = ({ children }: { children: (isDark: boolean) => ReactNode }) => {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -38,17 +33,10 @@ const Home = () => {
   return (
     <>
       <Header isDark={isDark} switchTheme={switchTheme} />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Certificate isDark={isDark} />
-        <Project />
-        <Portfolio />
-      </main>
+      <main>{children(isDark)}</main>
       <Footer />
     </>
   );
 };
 
-export default Home;
+export default Layout;
